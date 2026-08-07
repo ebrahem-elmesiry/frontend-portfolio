@@ -1,6 +1,15 @@
 # My Portfolio
 
-A frontend developer portfolio built with [Next.js](https://nextjs.org) (App Router + Turbopack), React 19, Tailwind CSS v4, and shadcn/ui.
+Frontend developer portfolio built with Next.js (App Router), React 19, TypeScript, Tailwind CSS v4, and shadcn/ui, with motion animations and a dark theme.
+
+## Sections
+
+- Hero
+- Skills
+- About
+- Services
+- Projects
+- Contact
 
 ## Getting started
 
@@ -13,7 +22,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Scripts
 
-- `npm run dev` — start the development server with Turbopack
+- `npm run dev` — development server (Turbopack)
 - `npm run build` — production build
-- `npm start` — start the production server
-- `npm run lint` — lint the codebase
+- `npm start` — production server
+- `npm run lint` — lint

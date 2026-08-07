@@ -13,7 +13,6 @@ import {
   Server,
   Triangle,
   Github,
-  Figma,
 } from "lucide-react";
 
 export function SkillsStrip() {
@@ -29,7 +28,6 @@ export function SkillsStrip() {
     { name: "PostgreSQL", icon: Server },
     { name: "Vercel", icon: Triangle },
     { name: "Git & GitHub", icon: Github },
-    // { name: 'Figma', icon: Figma },
   ];
 
   return (

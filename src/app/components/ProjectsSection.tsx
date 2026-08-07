@@ -39,7 +39,7 @@ export function ProjectsSection() {
       githubUrl: "https://github.com/ebrahem-elmesiry/SaaS-Task-Manager",
     },
     {
-      title: "E-Commerce Website",
+      title: "Exclusive Store",
       description:
         "A modern e-commerce store with a full customer experience — search and filters, persistent cart, wishlist, and secure checkout — plus a data-driven admin dashboard for products, orders, coupons, and analytics.",
       image: "/images/projects/ecommerce.png",
