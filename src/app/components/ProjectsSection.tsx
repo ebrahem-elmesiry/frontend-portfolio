@@ -123,15 +123,19 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           />
         </motion.div>
 
-        {/* Dark Overlay on Hover */}
+        {/* Desktop-only hover overlay (hidden on mobile, no pointer events when not hovered) */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: isHovered ? 0.9 : 0 }}
           transition={{ duration: 0.3 }}
-          className="absolute inset-0 bg-[#0b1220] flex items-center justify-center gap-4"
+          className={`absolute inset-0 bg-[#0b1220] hidden md:flex items-center justify-center gap-4 ${
+            isHovered ? "pointer-events-auto" : "pointer-events-none"
+          }`}
         >
           <motion.a
             href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: isHovered ? 0 : 20, opacity: isHovered ? 1 : 0 }}
             transition={{ delay: 0.1 }}
@@ -142,6 +146,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           </motion.a>
           <motion.a
             href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: isHovered ? 0 : 20, opacity: isHovered ? 1 : 0 }}
             transition={{ delay: 0.2 }}
@@ -151,6 +157,28 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             GitHub
           </motion.a>
         </motion.div>
+      </div>
+
+      {/* Mobile actions outside image container so they are not clipped by overflow-hidden */}
+      <div className="flex md:hidden items-center gap-3 p-4 border-b border-[#ff6a3d]/10">
+        <a
+          href={project.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex-1 bg-[#ff6a3d] text-white px-4 py-2.5 rounded-lg flex items-center justify-center gap-2 text-sm font-medium"
+        >
+          <ExternalLink size={16} />
+          Live Demo
+        </a>
+        <a
+          href={project.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex-1 border border-[#ff6a3d] text-[#ff6a3d] px-4 py-2.5 rounded-lg flex items-center justify-center gap-2 text-sm font-medium"
+        >
+          <Github size={16} />
+          GitHub
+        </a>
       </div>
 
       {/* Project Info */}

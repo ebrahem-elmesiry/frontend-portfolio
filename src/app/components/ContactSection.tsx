@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Send } from "lucide-react";
+import { Mail, MessageCircle, Phone, Send } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { toast } from "sonner";
 
@@ -72,6 +72,70 @@ export function ContactSection() {
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
             Let's work together on your next project
           </p>
+        </motion.div>
+
+        <motion.h3
+          initial={{ y: 20, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="text-white text-2xl font-semibold text-center mb-8"
+        >
+          Send Me a Message
+        </motion.h3>
+
+        {/* contact info */}
+        <motion.div
+          initial={{ y: 30, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="grid sm:grid-cols-3 gap-4 mb-10"
+        >
+          <a
+            href="mailto:ebrahemelmesiry2016@gmail.com"
+            className="flex items-center gap-4 p-4 bg-[#0b1220] border border-[#ff6a3d]/20 rounded-lg hover:border-[#ff6a3d] transition-colors"
+          >
+            <div className="w-12 h-12 rounded-full bg-[#ff6a3d]/10 flex items-center justify-center text-[#ff6a3d]">
+              <Mail size={20} />
+            </div>
+            <div>
+              <p className="text-gray-400 text-sm">Email</p>
+              <p className="text-white font-medium break-all">
+                ebrahemelmesiry2016@gmail.com
+              </p>
+            </div>
+          </a>
+
+          {/* 010: main phone */}
+          <a
+            href="tel:+2010XXXXXXXX"
+            className="flex items-center gap-4 p-4 bg-[#0b1220] border border-[#ff6a3d]/20 rounded-lg hover:border-[#ff6a3d] transition-colors"
+          >
+            <div className="w-12 h-12 rounded-full bg-[#ff6a3d]/10 flex items-center justify-center text-[#ff6a3d]">
+              <Phone size={20} />
+            </div>
+            <div>
+              <p className="text-gray-400 text-sm">Main (Phone)</p>
+              <p className="text-white font-medium">01035854559</p>
+            </div>
+          </a>
+
+          {/* 012: WhatsApp */}
+          <a
+            href="https://wa.me/201276480215"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-4 p-4 bg-[#0b1220] border border-[#ff6a3d]/20 rounded-lg hover:border-[#ff6a3d] transition-colors"
+          >
+            <div className="w-12 h-12 rounded-full bg-[#ff6a3d]/10 flex items-center justify-center text-[#ff6a3d]">
+              <MessageCircle size={20} />
+            </div>
+            <div>
+              <p className="text-gray-400 text-sm">WhatsApp (012)</p>
+              <p className="text-white font-medium">01276480215</p>
+            </div>
+          </a>
         </motion.div>
 
         {/* Contact Form */}
